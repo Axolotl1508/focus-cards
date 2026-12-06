@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#fefef3">
+<title>Focus Cards</title>
+<style>
+:root{--ink:#262236;--muted:#777383;--deep:#3d4f7e;--green:#e18546;--mint:#e18546;--pale:#fefef3;--soft:#e9e5d9;--shadow:0 24px 70px #3d4f7e20}*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),radial-gradient(ellipse at 88% 18%,#3d4f7e18,transparent 32%),linear-gradient(135deg,#fefef3,#f4f1e9)}button{font:inherit}.app{width:min(1180px,calc(100% - 40px));margin:auto;padding:42px 0 56px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:42px}.brand{display:flex;align-items:center;gap:13px;font-weight:800;letter-spacing:.12em;font-size:14px}.brand-mark{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#e18546,#3d4f7e);box-shadow:0 8px 22px #8578f455;position:relative}.brand-mark:before,.brand-mark:after{content:"";position:absolute;background:white;border-radius:5px;width:13px;height:19px;top:9px;left:8px;transform:rotate(-12deg)}.brand-mark:after{left:17px;top:10px;opacity:.72;transform:rotate(10deg)}.status{font-size:13px;color:var(--muted);padding:9px 14px;border:1px solid #e6e9f3;background:#ffffff9c;border-radius:999px}.hero{text-align:center;margin:0 auto 34px;max-width:760px}.eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:var(--green);margin-bottom:13px}h1{font-size:clamp(34px,5vw,54px);line-height:1.06;letter-spacing:-.045em;margin:0 0 14px;font-weight:800}.subtitle{font-size:17px;line-height:1.6;color:var(--muted);margin:0}.panel{background:#ffffffc7;border:1px solid #ffffffed;box-shadow:var(--shadow);backdrop-filter:blur(18px);border-radius:28px}.setup{max-width:760px;margin:auto;padding:30px 34px 32px;text-align:center}.setup h2{font-size:19px;margin:0 0 7px}.setup p{color:var(--muted);font-size:14px;margin:0 0 25px}.picker-wrap{display:flex;justify-content:center;align-items:center;gap:18px;margin:0 auto 23px}.wheel-group{display:flex;align-items:center;gap:9px}.wheel{height:174px;width:92px;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain;border-radius:17px;position:relative;background:linear-gradient(180deg,#fefef3,#fff 24%,#fff 76%,#fefef3);border:1px solid #e9e5d9;box-shadow:inset 0 0 18px #6570a00a}.wheel::-webkit-scrollbar{display:none}.wheel-list{padding:71px 0}.wheel-item{height:32px;display:flex;align-items:center;justify-content:center;scroll-snap-align:center;font-size:19px;font-weight:600;color:#aaa7b2;transition:color .12s}.wheel-item.selected{font-size:25px;color:#3d4f7e;font-weight:800}.wheel-label{font-size:13px;color:var(--muted);font-weight:650}.wheel-separator{font-size:28px;color:#aaa7b2}.picker-hint{font-size:12px!important;color:#9a9fb0!important;margin:0 0 22px!important}.primary{border:0;color:white;font-size:16px;font-weight:750;padding:15px 30px;border-radius:15px;background:linear-gradient(110deg,#3d4f7e,#e18546);box-shadow:0 10px 25px #e1854655;cursor:pointer;transition:transform .18s,box-shadow .18s}.primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px #e1854670}.workspace{display:none}.workspace.active{display:block}.session-head{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 22px}.session-head h2{font-size:22px;margin:0 0 5px}.session-head p{font-size:14px;color:var(--muted);margin:0}.session-pill{padding:10px 15px;border:1px solid #e4e8f2;background:#ffffffb8;border-radius:13px;font-size:13px;color:#626b83;font-weight:700;white-space:nowrap}.deck-panel{padding:30px 26px 34px;min-height:390px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}.deck-title{font-size:17px;font-weight:750;margin-bottom:8px;text-align:center}.deck-help{font-size:14px;color:var(--muted);margin:0 0 25px;text-align:center}.deck{width:min(660px,100%);height:235px;position:relative;display:flex;justify-content:center;align-items:center;perspective:1200px}.card{position:absolute;width:178px;height:220px;border:1px solid #dcebdc;border-radius:22px;background:linear-gradient(145deg,#fff,#fefef3);box-shadow:0 18px 38px #2e376621,inset 0 1px 0 #fff;cursor:pointer;transform-origin:50% 88%;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .35s,box-shadow .3s;overflow:hidden}.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 0%,#e1854644,transparent 48%);pointer-events:none}.card:nth-child(1){transform:translateX(-126px) rotate(-13deg)}.card:nth-child(2){transform:translateY(-7px)}.card:nth-child(3){transform:translateX(126px) rotate(13deg)}.card:hover{box-shadow:0 22px 48px #3d4f7e33,0 0 0 4px #e1854655}.card:nth-child(1):hover{transform:translate(-126px,-13px) rotate(-13deg)}.card:nth-child(2):hover{transform:translateY(-19px)}.card:nth-child(3):hover{transform:translate(126px,-13px) rotate(13deg)}.card-inner{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .72s cubic-bezier(.2,.75,.25,1)}.card-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:22px}.card-back{transform:rotateY(180deg);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center;background:linear-gradient(145deg,#fff,#fefef3)}.card-back strong{font-size:19px;margin-bottom:8px}.card-back span{font-size:14px;line-height:1.45;color:var(--muted)}.card.selected{z-index:10!important;transform:translateY(-20px) scale(1.12)!important;box-shadow:0 0 0 5px #e1854666,0 25px 65px #e1854655,0 0 35px #e1854666}.card.selected .card-inner{transform:rotateY(180deg)}.card.hidden{opacity:0;pointer-events:none;transform:translateY(35px) scale(.8)!important}.card.disabled{pointer-events:none}.deck.reroll .card:nth-child(1){transform:translateX(-90px) rotate(-9deg)}.deck.reroll .card:nth-child(2){transform:translateX(90px) rotate(9deg)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.stat{padding:17px 20px}.stat-label{font-size:12px;color:var(--muted);margin-bottom:7px}.stat-value{font-size:22px;font-weight:800;letter-spacing:-.03em}.stat-value small{font-size:13px;color:var(--muted);font-weight:600}.timer-overlay{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(37,57,46,.58);backdrop-filter:blur(10px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}.timer-overlay.visible{opacity:1;visibility:visible}.timer-card{width:min(510px,100%);padding:38px 30px 32px;text-align:center;border:1px solid #ffffff35;border-radius:30px;background:linear-gradient(145deg,rgba(75,97,84,.88),rgba(42,66,54,.88));box-shadow:0 30px 100px #11152c88;color:white}.timer-type{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#e9e5d9;margin-bottom:22px}.timer-ring{width:260px;height:260px;max-width:70vw;max-height:70vw;margin:0 auto 22px;position:relative;filter:drop-shadow(0 0 20px #e1854666)}.timer-ring svg{width:100%;height:100%;transform:rotate(-90deg);overflow:visible}.ring-track{fill:none;stroke:#ffffff16;stroke-width:8}.ring-progress{fill:none;stroke:url(#ringGradient);stroke-width:8;stroke-linecap:round;transition:stroke-dashoffset .2s linear;filter:drop-shadow(0 0 8px #e18546)}.timer-number{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(42px,8vw,57px);font-weight:800;letter-spacing:-.05em;font-variant-numeric:tabular-nums;text-shadow:0 0 25px #e1854655}.timer-caption{font-size:15px;color:#b7bdd3;margin:0 0 8px}.timer-subcaption{font-size:13px;color:#818aa8;margin:0}.end-screen{display:none;text-align:center;padding:50px 25px}.end-screen.active{display:block}.end-screen h2{font-size:34px;margin:0 0 12px}.end-screen p{color:var(--muted);font-size:16px;line-height:1.6;margin:0 auto 24px;max-width:480px}
+
+/* Profile drawer and controls */
+.top-actions{display:flex;align-items:center;gap:12px}
+.profile-trigger{width:44px;height:44px;border-radius:15px;border:1px solid #e9e5d9;background:#ffffffc9;color:#3d4f7e;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 18px #3d4f7e14;transition:.2s}
+.profile-trigger:hover{background:#fefef3;transform:translateY(-1px)}
+.profile-trigger svg,.profile-avatar svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.drawer-scrim{position:fixed;inset:0;background:#23372c55;backdrop-filter:blur(3px);z-index:50;opacity:0;visibility:hidden;transition:.25s}
+.drawer-scrim.open{opacity:1;visibility:visible}
+.profile-drawer{position:fixed;z-index:51;right:0;top:0;height:100dvh;width:min(410px,92vw);padding:30px 27px;background:linear-gradient(160deg,#fefef3,#fefef3);border-left:1px solid #e9e5d9;box-shadow:-24px 0 70px #2622362b;transform:translateX(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);overflow:auto;color:#262236}
+.profile-drawer.open{transform:translateX(0)}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}
+.drawer-kicker{font-size:11px;font-weight:850;letter-spacing:.17em;color:#e18546;margin-bottom:6px}
+.drawer-head h2{font-size:25px;margin:0}
+.drawer-close{border:0;background:#e9e5d977;color:#3d4f7e;width:38px;height:38px;border-radius:12px;font-size:26px;cursor:pointer}
+.profile-summary{display:flex;align-items:center;gap:14px;padding:17px;border:1px solid #e9e5d9;background:#ffffffa6;border-radius:19px;margin-bottom:16px}
+.profile-avatar{width:48px;height:48px;border-radius:16px;background:#e9e5d9;color:#3d4f7e;display:grid;place-items:center}
+.profile-name{font-weight:800;font-size:16px}.profile-caption{font-size:12px;color:#777383;margin-top:4px;line-height:1.45}
+.lifetime-card{padding:19px;border-radius:19px;background:linear-gradient(135deg,#3d4f7e,#e18546);color:white;margin-bottom:24px;box-shadow:0 12px 28px #3d4f7e33}
+.lifetime-card .setting-label{font-size:13px;color:#fefef3}.lifetime-value{font-size:29px;font-weight:850;letter-spacing:-.04em;margin:7px 0}.lifetime-card .profile-caption{color:#fef2e7}
+.setting-block{padding:19px 0;border-top:1px solid #e9e5d9}
+.setting-title{font-size:16px;font-weight:800;margin-bottom:12px}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:15px;cursor:pointer}
+.toggle-row strong{display:block;font-size:14px}.toggle-row small{display:block;font-size:12px;line-height:1.4;color:#777383;margin-top:4px;max-width:225px}
+.toggle-row input{position:absolute;opacity:0;pointer-events:none}
+.toggle{width:48px;height:28px;flex:none;border-radius:99px;background:#b6c8bb;position:relative;transition:.2s}
+.toggle:after{content:"";position:absolute;width:22px;height:22px;top:3px;left:3px;background:white;border-radius:50%;box-shadow:0 2px 6px #26223633;transition:.2s}
+.toggle-row input:checked+.toggle{background:#e18546}.toggle-row input:checked+.toggle:after{transform:translateX(20px)}
+.setting-description{font-size:12px;color:#777383;line-height:1.5;margin:-5px 0 13px}
+.probability-options{display:grid;grid-template-columns:1fr;gap:8px}
+.probability-options label{cursor:pointer}
+.probability-options input{position:absolute;opacity:0}
+.probability-options span{display:block;padding:11px 13px;border:1px solid #e9e5d9;background:#ffffff9c;border-radius:12px;font-size:14px;font-weight:650;transition:.15s}
+.probability-options input:checked+span{background:#3d4f7e;color:white;border-color:#3d4f7e;box-shadow:0 5px 14px #3d4f7e26}
+.drawer-note{font-size:11px;color:#777383;padding-top:14px}
+.skip-card-btn{position:relative;z-index:2;margin-top:4px;border:1px solid #e9e5d9;background:#ffffffb8;color:#3d4f7e;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer}
+.skip-card-btn:hover{background:#fefef3}.skip-timer-btn{margin-top:22px;border:1px solid #ffffff55;background:#ffffff18;color:#fff;padding:11px 18px;border-radius:12px;font-size:14px;font-weight:700;cursor:pointer}.skip-timer-btn:hover{background:#ffffff2b}.skip-timer-btn[hidden]{display:none}
+.timer-overlay.break-mode{background:rgba(47,42,24,.54)}
+.timer-overlay.break-mode .timer-card{background:linear-gradient(145deg,rgba(105,83,43,.9),rgba(70,58,35,.88));border-color:#ffe0a655}
+.timer-overlay.break-mode .timer-type{color:#ffe19a}
+.timer-overlay.break-mode .ring-progress{stroke:url(#breakGradient);filter:drop-shadow(0 0 9px #ffc45d)}
+.timer-overlay.break-mode .timer-ring{filter:drop-shadow(0 0 20px #ffc45d66)}
+.timer-overlay.break-mode .timer-number{text-shadow:0 0 25px #ffd36b66}
+.timer-overlay.break-mode .timer-card{box-shadow:0 30px 100px #2a211788,0 0 45px #ffc45d22}
+@media(max-width:650px){.top-actions{gap:7px}.profile-trigger{width:40px;height:40px}.status{font-size:11px;padding:8px 10px}.profile-drawer{padding:25px 20px}}
+
+@media(max-width:650px){.app{width:calc(100% - 26px);padding-top:24px}.topbar{margin-bottom:30px}.hero{margin-bottom:24px}.setup{padding:25px 14px;border-radius:23px}.picker-wrap{gap:10px}.wheel{width:78px;height:158px}.wheel-list{padding:63px 0}.wheel-item{height:32px}.wheel-label{font-size:12px}.deck-panel{padding:25px 10px 28px;min-height:360px}.card{width:145px;height:195px}.card:nth-child(1){transform:translateX(-94px) rotate(-13deg)}.card:nth-child(3){transform:translateX(94px) rotate(13deg)}.card:nth-child(1):hover{transform:translate(-94px,-10px) rotate(-13deg)}.card:nth-child(3):hover{transform:translate(94px,-10px) rotate(13deg)}.card:nth-child(2):hover{transform:translateY(-15px)}.stats{gap:8px}.stat{padding:14px 11px}.stat-value{font-size:18px}.session-head{align-items:flex-start;flex-direction:column}.timer-card{padding:30px 18px}.timer-ring{width:230px;height:230px}}
+
+/* FOCUS CARDS visual refresh */
+:root{--ink:#262236;--muted:#777383;--deep:#3d4f7e;--accent:#e18546;--paper:#fefef3;--line:#e9e5d9;--shadow:0 24px 70px #26223618}
+body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),radial-gradient(ellipse at 88% 18%,#3d4f7e18,transparent 32%),linear-gradient(135deg,#fefef3,#f4f1e9);background-attachment:fixed}
+.brand-mark{background:linear-gradient(135deg,#e18546,#3d4f7e);box-shadow:0 8px 22px #3d4f7e35}
+.brand-mark:before,.brand-mark:after{border-radius:3px}
+.eyebrow,.drawer-kicker{color:#e18546}
+.panel{border-color:#ffffffd9;box-shadow:0 24px 70px #26223616}
+.primary{background:linear-gradient(110deg,#3d4f7e,#e18546);box-shadow:0 10px 25px #3d4f7e35}
+.primary:hover{box-shadow:0 15px 32px #e1854645}
+.wheel{background:linear-gradient(180deg,#f0eee7,#fff 24%,#fff 76%,#f0eee7);border-color:#e9e5d9}
+.wheel-item.selected{color:#3d4f7e}
+.session-head-compact{margin:0 0 14px;min-height:36px}
+.session-spacer{flex:1}
+.deck-panel{padding:26px 22px 34px;min-height:420px;background:#ffffffc9}
+.deck-title{color:#3d4f7e;font-size:18px}
+.deck-help{margin-bottom:20px}
+.deck{width:min(760px,100%);height:285px}
+.card{width:205px;height:250px;border-color:#e9e5d9;background:linear-gradient(145deg,#fff,#fefef3);box-shadow:0 18px 38px #26223620}
+.card:nth-child(1){transform:translateX(-148px) rotate(-13deg)}
+.card:nth-child(2){transform:translateY(-8px)}
+.card:nth-child(3){transform:translateX(148px) rotate(13deg)}
+.card:hover{box-shadow:0 24px 52px #3d4f7e2c,0 0 0 4px #e1854630}
+.card:nth-child(1):hover{transform:translate(-148px,-15px) rotate(-13deg)}
+.card:nth-child(2):hover{transform:translateY(-20px)}
+.card:nth-child(3):hover{transform:translate(148px,-15px) rotate(13deg)}
+.card-symbol{position:absolute;inset:0;display:grid;place-items:center;color:#3d4f7e;font-size:54px;font-weight:500;line-height:1;opacity:.88;transition:transform .55s cubic-bezier(.2,.8,.2,1),color .35s}
+.card:nth-child(1) .card-symbol{color:#e18546}
+.card:nth-child(3) .card-symbol{color:#3d4f7e}
+.card.selected .card-symbol{transform:scale(1.25) rotate(12deg);opacity:0}
+.card-back{background:linear-gradient(145deg,#fff,#f7eee4)}
+.card-back strong{color:#3d4f7e}
+.card.selected{box-shadow:0 0 0 5px #e1854640,0 25px 65px #3d4f7e38,0 0 35px #e1854630}
+.stat{border:1px solid #ffffffd9}
+.timer-card{background:linear-gradient(145deg,rgba(61,79,126,.97),rgba(38,34,54,.97));box-shadow:0 30px 100px #26223688}
+.timer-type{color:#ffd2ad}
+.ring-progress{filter:drop-shadow(0 0 8px #e18546)}
+.timer-ring{filter:drop-shadow(0 0 20px #e1854644)}
+.timer-number{text-shadow:0 0 25px #e1854640}
+.timer-overlay.break-mode .timer-card{background:linear-gradient(145deg,rgba(225,133,70,.96),rgba(61,79,126,.96));border-color:#fff2}
+.timer-overlay.break-mode .timer-type{color:#fff3e8}
+.timer-overlay.break-mode .ring-progress{stroke:url(#breakGradient);filter:drop-shadow(0 0 9px #fff)}
+.profile-trigger{border-color:#e9e5d9;color:#3d4f7e}
+.profile-trigger:hover{background:#f7eee4}
+.profile-drawer{background:linear-gradient(160deg,#fefef3,#f1eee6);border-left-color:#e9e5d9;color:#262236}
+.profile-avatar{background:#e9e5d9;color:#3d4f7e}
+.lifetime-card{background:linear-gradient(135deg,#3d4f7e,#262236)}
+.toggle-row input:checked+.toggle{background:#e18546}
+.probability-options input:checked+span{background:#3d4f7e;border-color:#3d4f7e}
+.skip-card-btn{border-color:#e9e5d9;color:#3d4f7e}
+.skip-card-btn:hover{background:#f7eee4}
+.deck-panel,.setup,.stat,.session-pill{animation:panel-arrive .7s cubic-bezier(.2,.75,.25,1) both}
+@keyframes panel-arrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.workspace.active .card{animation:card-arrive .7s cubic-bezier(.2,.8,.2,1) both}
+.workspace.active .card:nth-child(2){animation-delay:.08s}
+.workspace.active .card:nth-child(3){animation-delay:.16s}
+@keyframes card-arrive{from{opacity:0;filter:blur(4px);translate:0 22px}to{opacity:1;filter:blur(0);translate:0 0}}
+.card-inner{transition:transform .8s cubic-bezier(.18,.85,.25,1)}
+.primary,.profile-trigger,.skip-timer-btn,.skip-card-btn{transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,background .22s}
+.primary:active,.profile-trigger:active,.skip-timer-btn:active,.skip-card-btn:active{transform:scale(.97)}
+.timer-overlay.visible .timer-card{animation:timer-pop .55s cubic-bezier(.18,.85,.25,1) both}
+@keyframes timer-pop{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:650px){
+ .deck-panel{min-height:370px;padding:22px 8px 28px}
+ .deck{height:245px}
+ .card{width:165px;height:215px}
+ .card:nth-child(1){transform:translateX(-111px) rotate(-13deg)}
+ .card:nth-child(3){transform:translateX(111px) rotate(13deg)}
+ .card:nth-child(1):hover{transform:translate(-111px,-12px) rotate(-13deg)}
+ .card:nth-child(3):hover{transform:translate(111px,-12px) rotate(13deg)}
+ .card:nth-child(2):hover{transform:translateY(-16px)}
+ .card-symbol{font-size:46px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+</style></head>
+<body><div class="app">
+<header class="topbar"><div class="brand"><span class="brand-mark"></span><span>FOCUS CARDS</span></div><div class="top-actions"><div class="status" id="topStatus">Твій простір для фокусу</div><button class="profile-trigger" id="profileOpen" aria-label="Відкрити профіль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3"/></svg></button></div></header>
+<section id="setupScreen"><div class="hero"><div class="eyebrow">менше вагань · більше дії</div><h1>Почни з одного вибору.</h1><p class="subtitle">Визнач час сесії, обери картку та зосередься на одному наступному кроці.</p></div><div class="setup panel"><h2>Тривалість сесії</h2><p>Прокручуй колонки, щоб встановити час</p><div class="picker-wrap"><div class="wheel-group"><div class="wheel" id="hourWheel" aria-label="Години"><div class="wheel-list" id="hourList"></div></div><span class="wheel-label">год</span></div><span class="wheel-separator">:</span><div class="wheel-group"><div class="wheel" id="minuteWheel" aria-label="Хвилини"><div class="wheel-list" id="minuteList"></div></div><span class="wheel-label">хв</span></div></div><button class="primary" id="startBtn">Почати сесію</button></div></section>
+<section class="workspace" id="workspace"><div class="session-head session-head-compact"><div class="session-spacer"></div><div class="session-pill" id="remainingPill">Залишилось 00:00</div></div><div class="deck-panel panel"><div class="deck-title" id="deckTitle">Обери одну картку.</div><p class="deck-help" id="deckHelp">Обери картку, щоб відкрити наступний блок.</p><div class="deck" id="deck"></div></div><div class="stats"><div class="stat panel"><div class="stat-label">Фокус</div><div class="stat-value" id="focusStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Перерви</div><div class="stat-value" id="breakStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Прогрес</div><div class="stat-value" id="progressStat">0<small>%</small></div></div></div></section>
+<section class="end-screen panel" id="endScreen"><div class="eyebrow">сесію завершено</div><h2>Ти зробив це.</h2><p id="endSummary">Час сесії завершився. Навіть невеликий крок - це вже рух уперед.</p><button class="primary" id="againBtn">Нова сесія</button></section></div>
+<div class="timer-overlay" id="timerOverlay"><div class="timer-card"><div class="timer-type" id="timerType">Фокус</div><div class="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="breakGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f6bd8d"/><stop offset="100%" stop-color="#e18546"/></linearGradient><linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3d4f7e"/><stop offset="100%" stop-color="#e18546"/></linearGradient></defs><circle class="ring-track" cx="120" cy="120" r="105"></circle><circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="105"></circle></svg><div class="timer-number" id="timerNumber">00:00</div></div><p class="timer-caption" id="timerCaption">Час зосередитися на своєму завданні</p><p class="timer-subcaption">Таймер завершиться автоматично</p>
+<button class="skip-timer-btn" id="skipTimerBtn" hidden>Пропустити таймер</button></div></div>
+
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="profile-drawer" id="profileDrawer" aria-label="Профіль та налаштування">
+  <div class="drawer-head">
+    <div><div class="drawer-kicker">ПРОФІЛЬ</div><h2>Мій простір</h2></div>
+    <button class="drawer-close" id="profileClose" aria-label="Закрити">×</button>
+  </div>
+  <div class="profile-summary">
+    <div class="profile-avatar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3"/></svg></div>
+    <div><div class="profile-name">Профіль</div><div class="profile-caption">Твоя статистика та налаштування</div></div>
+  </div>
+  <div class="lifetime-card">
+    <div class="setting-label">Загальний час фокусу</div>
+    <div class="lifetime-value" id="lifetimeFocus">0 год 0 хв</div>
+    <div class="profile-caption">Сумарно за всі завершені блоки фокусу</div>
+  </div>
+  <div class="setting-block">
+    <div class="setting-title">Пропуск картки</div>
+    <label class="toggle-row">
+      <span><strong>Дозволити пропуск таймера</strong><small>Можна завершити поточний блок достроково</small></span>
+      <input type="checkbox" id="skipEnabled"><i class="toggle"></i>
+    </label>
+  </div>
+  <div class="setting-block">
+    <div class="setting-title">Ймовірність перерви</div>
+    <p class="setting-description">Як часто серед блоків фокусу може з'являтися перерва</p>
+    <div class="probability-options">
+      <label><input type="radio" name="breakChance" value="0.16"><span>Зменшена</span></label>
+      <label><input type="radio" name="breakChance" value="0.32"><span>Звичайна</span></label>
+      <label><input type="radio" name="breakChance" value="0.48"><span>Збільшена</span></label>
+    </div>
+  </div>
+  <div class="drawer-note">Налаштування зберігаються в цьому браузері.</div>
+</aside>
+
+<script>
+const $=id=>document.getElementById(id),ROW=32,MIN_SESSION=15,MAX_SESSION=480;let totalMinutes=120,hourIndex=2,minuteIndex=120,wheelSync=false,wheelTimer=null;
+function makeWheelItems(container,values,selectedIndex,formatter){container.innerHTML=values.map((v,i)=>`<div class="wheel-item ${i===selectedIndex?'selected':''}">${formatter(v)}</div>`).join('')}
+function centerWheel(wheel,index){wheelSync=true;wheel.scrollTop=index*ROW;requestAnimationFrame(()=>wheelSync=false)}
+function renderPicker(){const hours=Array.from({length:9},(_,i)=>i),minutes=Array.from({length:300},(_,i)=>i%60),h=Math.floor(totalMinutes/60),m=totalMinutes%60;hourIndex=h;minuteIndex=120+m;makeWheelItems($('hourList'),hours,h,v=>String(v).padStart(2,'0'));makeWheelItems($('minuteList'),minutes,minuteIndex,v=>String(v).padStart(2,'0'));centerWheel($('hourWheel'),hourIndex);centerWheel($('minuteWheel'),minuteIndex)}
+function updateFromWheel(kind){if(wheelSync)return;clearTimeout(wheelTimer);wheelTimer=setTimeout(()=>{const wheel=kind==='hour'?$('hourWheel'):$('minuteWheel'),index=Math.max(0,Math.round(wheel.scrollTop/ROW));if(kind==='minute'){const delta=index-minuteIndex;if(delta)totalMinutes=Math.max(MIN_SESSION,Math.min(MAX_SESSION,totalMinutes+delta))}else{const delta=index-hourIndex;if(delta)totalMinutes=Math.max(MIN_SESSION,Math.min(MAX_SESSION,totalMinutes+delta*60))}renderPicker()},100)}
+$('hourWheel').addEventListener('scroll',()=>updateFromWheel('hour'),{passive:true});$('minuteWheel').addEventListener('scroll',()=>updateFromWheel('minute'),{passive:true});$('hourWheel').addEventListener('wheel',e=>{e.preventDefault();$('hourWheel').scrollTop+=Math.sign(e.deltaY)*ROW},{passive:false});$('minuteWheel').addEventListener('wheel',e=>{e.preventDefault();$('minuteWheel').scrollTop+=Math.sign(e.deltaY)*ROW},{passive:false});renderPicker();
+const CIRC=2*Math.PI*105;$('ringProgress').style.strokeDasharray=CIRC;$('ringProgress').style.strokeDashoffset=0;let session=null,ticker=null,rerollPending=false,rerollUsed=false,availableCards=[0,1,2];
+let breakChance=Number(localStorage.getItem('fc_break_chance')||'0.32');
+let skipEnabled=localStorage.getItem('fc_skip_enabled')==='true';
+let lifetimeFocus=Number(localStorage.getItem('fc_lifetime_focus')||'0');
+let audioContext=null;
+const CARD_CHANCE=.12;
+
+function formatLifetime(seconds){const mins=Math.floor(seconds/60),hours=Math.floor(mins/60),rest=mins%60;return `${hours} год ${rest} хв`}
+function refreshProfile(){ if(!$('lifetimeFocus')||!$('skipEnabled'))return; $('lifetimeFocus').textContent=formatLifetime(lifetimeFocus);$('skipEnabled').checked=skipEnabled;document.querySelectorAll('input[name="breakChance"]').forEach(input=>input.checked=Number(input.value)===breakChance);$('skipTimerBtn').hidden=!skipEnabled;}
+function openProfile(){$('profileDrawer').classList.add('open');$('drawerScrim').classList.add('open')}
+function closeProfile(){$('profileDrawer').classList.remove('open');$('drawerScrim').classList.remove('open')}
+$('profileOpen').addEventListener('click',openProfile);$('profileClose').addEventListener('click',closeProfile);$('drawerScrim').addEventListener('click',closeProfile);
+$('skipEnabled').addEventListener('change',e=>{skipEnabled=e.target.checked;localStorage.setItem('fc_skip_enabled',String(skipEnabled));refreshProfile()});
+document.querySelectorAll('input[name="breakChance"]').forEach(input=>input.addEventListener('change',e=>{breakChance=Number(e.target.value);localStorage.setItem('fc_break_chance',String(breakChance))}));
+function ensureAudio(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(AudioCtx){if(!audioContext)audioContext=new AudioCtx();if(audioContext.state==='suspended')audioContext.resume();}}catch(e){}}
+function playReminder(){if(!audioContext)return;try{const now=audioContext.currentTime;[[659.25,0],[783.99,.18],[987.77,.38],[783.99,.68]].forEach(([freq,delay],i)=>{const osc=audioContext.createOscillator(),gain=audioContext.createGain();osc.type='sine';osc.frequency.setValueAtTime(freq,now+delay);gain.gain.setValueAtTime(.0001,now+delay);gain.gain.exponentialRampToValueAtTime(.12,now+delay+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+delay+.42);osc.connect(gain);gain.connect(audioContext.destination);osc.start(now+delay);osc.stop(now+delay+.45);});}catch(e){}}
+refreshProfile();
+
+function formatTime(seconds){const s=Math.max(0,Math.floor(seconds));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')}
+function renderDeck(){const deck=$('deck');deck.innerHTML='';deck.classList.toggle('reroll',availableCards.length===2);availableCards.forEach(cardId=>{const card=document.createElement('button');card.className='card';card.type='button';card.setAttribute('aria-label','Обрати картку');const symbols=['■','☼','☾'];card.innerHTML=`<div class="card-inner"><div class="card-face"><span class="card-symbol" aria-hidden="true">${symbols[cardId%symbols.length]}</span></div><div class="card-face card-back"><strong></strong><span></span></div></div>`;card.addEventListener('click',()=>chooseCard(cardId,card));deck.appendChild(card)})}
+function setDeckCopy(title,help){$('deckTitle').textContent=title;$('deckHelp').textContent=help}
+function startSession(){ensureAudio();totalMinutes=Math.max(MIN_SESSION,Math.min(MAX_SESSION,totalMinutes));session={total:totalMinutes*60,elapsed:0,focus:0,breaks:0,breakBudget:Math.floor(totalMinutes*.25/5)*5,breakUsed:0,lastWasBreak:false,hasFocused:false,focusSinceBreak:0,startedAt:null,current:null};rerollPending=false;rerollUsed=false;availableCards=[0,1,2];$('setupScreen').style.display='none';$('endScreen').classList.remove('active');$('workspace').classList.add('active');$('topStatus').textContent='Сесія триває';updateStats();renderDeck();setDeckCopy('Обери одну картку.','Обери картку, щоб відкрити наступний блок.');updateRemaining()}
+function makeEvent(){
+ const remaining=Math.max(0,session.total-session.elapsed);if(!remaining)return null;
+ const total=session.total/60,breakRemaining=session.breakBudget-session.breakUsed;
+ const longSession=total>=150;
+ const focusOptions=total<60?[5,10,15,20,25]:total<120?[10,15,20,25,30]:total<180?[15,20,25,30,35,40]:total<300?[25,30,35,40,45,50]:[30,35,40,45,50,60];
+ const breakOptions=total<90?[5,10]:[10,15,20];
+ const breakCadence=total<90?30:total<150?40:total<240?50:60;
+ const canBreak=session.hasFocused&&!session.lastWasBreak&&breakRemaining>=5&&remaining>=5;
+ const cadenceDue=session.focusSinceBreak>=breakCadence*60;
+ const isBreak=canBreak&&(cadenceDue||Math.random()<breakChance);
+ const options=isBreak?breakOptions:focusOptions;
+ const availableSeconds=Math.floor(Math.min(remaining,isBreak?breakRemaining*60:remaining));
+ const maxMinutes=Math.floor(availableSeconds/60);
+ let duration;
+ if(maxMinutes<5)duration=availableSeconds;
+ else{
+   const valid=options.filter(v=>v<=maxMinutes);
+   if(valid.length){
+     // Longer sessions favor substantial blocks rather than repeatedly drawing 5-20 minutes.
+     const weighted=valid.flatMap(v=>Array(total>=150&&v>=30?3:total>=90&&v>=20?2:1).fill(v));
+     duration=weighted[Math.floor(Math.random()*weighted.length)]*60;
+   }else duration=availableSeconds;
+ }
+ duration=Math.min(duration,availableSeconds,remaining);
+ return{type:isBreak?'break':'focus',duration};
+}
+function chooseCard(cardId,cardElement){const cards=[...$('deck').children];cards.forEach(c=>c.classList.add('disabled'));cardElement.classList.add('selected');cards.forEach(c=>{if(c!==cardElement)c.classList.add('hidden')});if(!rerollPending&&!rerollUsed&&Math.random()<CARD_CHANCE){rerollUsed=true;availableCards=availableCards.filter(id=>id!==cardId);const back=cardElement.querySelector('.card-back');back.querySelector('strong').textContent='Ще один вибір';back.querySelector('span').textContent='Ця картка дає можливість обрати одну з двох інших.';setTimeout(()=>{rerollPending=true;renderDeck();setDeckCopy('Можеш переобрати.','Обери одну з двох карток, що залишилися.')},1150);return}availableCards=availableCards.filter(id=>id!==cardId);const event=makeEvent();if(!event){finishSession();return}session.current=event;const back=cardElement.querySelector('.card-back'),isBreak=event.type==='break';back.querySelector('strong').textContent=isBreak?'Перерва':'Фокус';back.querySelector('span').textContent=`${Math.max(1,Math.ceil(event.duration/60))} хвилин`;rerollPending=false;setTimeout(()=>showTimer(event),1050)}
+function showTimer(event){$('skipTimerBtn').hidden=!skipEnabled;$('timerOverlay').classList.toggle('break-mode',event.type==='break');$('timerType').textContent=event.type==='break'?'ЧАС ПЕРЕРВИ':'ЧАС ФОКУСУ';$('timerCaption').textContent=event.type==='break'?'Відпочинь і віднови увагу':'Зосередься лише на поточному завданні';$('timerOverlay').classList.add('visible');session.startedAt=Date.now();updateCountdown();clearInterval(ticker);ticker=setInterval(updateCountdown,200)}
+function updateCountdown(){const duration=session.current.duration,passed=Math.floor((Date.now()-session.startedAt)/1000),remaining=Math.max(0,duration-passed),progress=Math.min(1,passed/duration);$('timerNumber').textContent=formatTime(remaining);$('ringProgress').style.strokeDashoffset=CIRC*progress;if(remaining<=0){clearInterval(ticker);completeEvent()}}
+function completeEvent(durationOverride=null, notify=true){const event=session.current;const counted=durationOverride===null?event.duration:Math.max(0,durationOverride);if(notify)playReminder();session.elapsed+=counted;if(event.type==='break'){session.breaks+=counted;session.breakUsed+=counted/60;session.lastWasBreak=true;session.focusSinceBreak=0}else{session.focus+=counted;session.hasFocused=true;session.lastWasBreak=false;session.focusSinceBreak+=counted;lifetimeFocus+=counted;localStorage.setItem('fc_lifetime_focus',String(lifetimeFocus));refreshProfile()}session.current=null;$('timerOverlay').classList.remove('visible','break-mode');updateStats();updateRemaining();if(session.elapsed>=session.total){finishSession();return}setTimeout(()=>{availableCards=[0,1,2];rerollPending=false;renderDeck();setDeckCopy('Обери одну картку.','Кожен вибір відкриває наступний блок сесії.')},450)}
+function skipCurrentTimer(){if(!skipEnabled||!session||!session.current||!session.startedAt)return;const duration=session.current.duration;session.startedAt=Date.now()-Math.max(0,duration-1)*1000;updateCountdown()}
+function updateStats(){$('focusStat').innerHTML=`${Math.round(session.focus/60)} <small>хв</small>`;$('breakStat').innerHTML=`${Math.round(session.breaks/60)} <small>хв</small>`;$('progressStat').innerHTML=`${Math.floor(session.elapsed/session.total*100)}<small>%</small>`}function updateRemaining(){$('remainingPill').textContent='Залишилось '+formatTime(Math.max(0,session.total-session.elapsed))}
+function finishSession(){clearInterval(ticker);$('timerOverlay').classList.remove('visible','break-mode');$('workspace').classList.remove('active');$('endScreen').classList.add('active');$('topStatus').textContent='Сесію завершено';$('endSummary').textContent=`Сесію завершено. Фокус: ${Math.round(session.focus/60)} хв. Перерви: ${Math.round(session.breaks/60)} хв.`}
+$('skipTimerBtn').addEventListener('click',skipCurrentTimer);$('startBtn').addEventListener('click',startSession);$('againBtn').addEventListener('click',()=>{$('endScreen').classList.remove('active');$('setupScreen').style.display='block';$('topStatus').textContent='Твій простір для фокусу';renderPicker()});
+</script></body></html>
