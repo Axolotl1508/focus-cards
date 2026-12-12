@@ -126,13 +126,51 @@ body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),rad
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Balanced inline mascot illustration */
+.mascot-wrap{width:126px;height:88px;margin:0 auto 12px;display:flex;align-items:center;justify-content:center;overflow:visible}
+.mascot{display:block;width:126px;height:88px;overflow:visible;transform-origin:50% 100%;animation:mascot-settle .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes mascot-settle{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:520px){.mascot-wrap{width:112px;height:78px}.mascot{width:112px;height:78px}}
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><span class="brand-mark"></span><span>FOCUS CARDS</span></div><div class="top-actions"><div class="status" id="topStatus">Твій простір для фокусу</div><button class="profile-trigger" id="profileOpen" aria-label="Відкрити профіль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3"/></svg></button></div></header>
 <section id="setupScreen"><div class="hero"><div class="eyebrow">менше вагань · більше дії</div><h1>Почни з одного вибору.</h1><p class="subtitle">Визнач час сесії, обери картку та зосередься на одному наступному кроці.</p></div><div class="setup panel"><h2>Тривалість сесії</h2><p>Прокручуй колонки, щоб встановити час</p><div class="picker-wrap"><div class="wheel-group"><div class="wheel" id="hourWheel" aria-label="Години"><div class="wheel-list" id="hourList"></div></div><span class="wheel-label">год</span></div><span class="wheel-separator">:</span><div class="wheel-group"><div class="wheel" id="minuteWheel" aria-label="Хвилини"><div class="wheel-list" id="minuteList"></div></div><span class="wheel-label">хв</span></div></div><button class="primary" id="startBtn">Почати сесію</button></div></section>
 <section class="workspace" id="workspace"><div class="session-head session-head-compact"><div class="session-spacer"></div><div class="session-pill" id="remainingPill">Залишилось 00:00</div></div><div class="deck-panel panel"><div class="deck-title" id="deckTitle">Обери одну картку.</div><p class="deck-help" id="deckHelp">Обери картку, щоб відкрити наступний блок.</p><div class="deck" id="deck"></div></div><div class="stats"><div class="stat panel"><div class="stat-label">Фокус</div><div class="stat-value" id="focusStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Перерви</div><div class="stat-value" id="breakStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Прогрес</div><div class="stat-value" id="progressStat">0<small>%</small></div></div></div></section>
 <section class="end-screen panel" id="endScreen"><div class="eyebrow">сесію завершено</div><h2>Ти зробив це.</h2><p id="endSummary">Час сесії завершився. Навіть невеликий крок - це вже рух уперед.</p><button class="primary" id="againBtn">Нова сесія</button></section></div>
-<div class="timer-overlay" id="timerOverlay"><div class="timer-card"><div class="timer-type" id="timerType">Фокус</div><div class="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="breakGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f6bd8d"/><stop offset="100%" stop-color="#e18546"/></linearGradient><linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3d4f7e"/><stop offset="100%" stop-color="#e18546"/></linearGradient></defs><circle class="ring-track" cx="120" cy="120" r="105"></circle><circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="105"></circle></svg><div class="timer-number" id="timerNumber">00:00</div></div><p class="timer-caption" id="timerCaption">Час зосередитися на своєму завданні</p><p class="timer-subcaption">Таймер завершиться автоматично</p>
+<div class="timer-overlay" id="timerOverlay"><div class="timer-card"><div class="mascot-wrap" aria-label="Векторний котик">
+<svg class="mascot" viewBox="0 0 220 154" role="img" aria-labelledby="catTitle">
+<title id="catTitle">Котик FOCUS CARDS</title>
+<defs>
+ <linearGradient id="catFur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset="1" stop-color="#e8dfd1"/></linearGradient>
+ <linearGradient id="catEar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a18d"/><stop offset="1" stop-color="#c77e70"/></linearGradient>
+ <filter id="catShadow" x="-30%" y="-30%" width="160%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+</defs>
+<ellipse cx="110" cy="143" rx="62" ry="7" fill="#171b2a" opacity=".12" filter="url(#catShadow)"/>
+<!-- body -->
+<path d="M65 143c2-25 17-40 45-40s43 15 45 40" fill="url(#catFur)" stroke="#cfc3b4" stroke-width="1.5"/>
+<path d="M83 143c2-17 12-27 27-27s25 10 27 27" fill="#f7f0e6"/>
+<!-- ears and head -->
+<path d="M49 66 42 18c-1-7 6-10 12-5l31 27M171 66l7-48c1-7-6-10-12-5l-31 27" fill="url(#catFur)" stroke="#cfc3b4" stroke-width="2" stroke-linejoin="round"/>
+<path d="m54 52-4-28 23 23M166 52l4-28-23 23" fill="url(#catEar)"/>
+<path d="M43 78c0-39 28-63 67-63s67 24 67 63c0 38-28 61-67 61S43 116 43 78Z" fill="url(#catFur)" stroke="#cfc3b4" stroke-width="2"/>
+<!-- subtle forehead markings -->
+<path d="M99 20c-4 10-4 17 0 23M110 17v27M121 20c4 10 4 17 0 23" fill="none" stroke="#c5b6a4" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+<!-- cheeks -->
+<ellipse cx="78" cy="91" rx="19" ry="14" fill="#f3e9dc"/>
+<ellipse cx="142" cy="91" rx="19" ry="14" fill="#f3e9dc"/>
+<!-- eyes -->
+<path d="M67 77c7-8 17-8 24 0-7 8-17 8-24 0ZM129 77c7-8 17-8 24 0-7 8-17 8-24 0Z" fill="#343344"/>
+<circle cx="82" cy="75" r="2.5" fill="#fff"/><circle cx="144" cy="75" r="2.5" fill="#fff"/>
+<!-- muzzle and nose -->
+<ellipse cx="110" cy="96" rx="20" ry="13" fill="#fffaf4"/>
+<path d="m105 91 5-4 5 4-5 5Z" fill="#c77e70"/>
+<path d="M110 96v7m0 0c-4 5-8 5-12 1m12-1c4 5 8 5 12 1" fill="none" stroke="#71605b" stroke-width="1.8" stroke-linecap="round"/>
+<!-- whiskers -->
+<path d="M86 96 61 91M86 102 61 105M134 96l25-5m-25 11 25 3" fill="none" stroke="#b7a99a" stroke-width="1.5" stroke-linecap="round"/>
+<!-- paws -->
+<path d="M77 137c-1-8 4-13 12-13s13 5 12 13m20 0c-1-8 4-13 12-13s13 5 12 13" fill="#fffaf1" stroke="#cfc3b4" stroke-width="1.5"/>
+</svg></div><div class="timer-type" id="timerType">Фокус</div><div class="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="breakGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f6bd8d"/><stop offset="100%" stop-color="#e18546"/></linearGradient><linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3d4f7e"/><stop offset="100%" stop-color="#e18546"/></linearGradient></defs><circle class="ring-track" cx="120" cy="120" r="105"></circle><circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="105"></circle></svg><div class="timer-number" id="timerNumber">00:00</div></div><p class="timer-caption" id="timerCaption">Час зосередитися на своєму завданні</p><p class="timer-subcaption">Таймер завершиться автоматично</p>
 <button class="skip-timer-btn" id="skipTimerBtn" hidden>Пропустити таймер</button></div></div>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
