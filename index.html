@@ -181,7 +181,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),rad
 <section id="setupScreen"><div class="hero"><div class="eyebrow">менше вагань · більше дії</div><h1>Почни з одного вибору.</h1><p class="subtitle">Визнач час сесії, обери картку та зосередься на одному наступному кроці.</p></div><div class="setup panel"><h2>Тривалість сесії</h2><p>Прокручуй колонки, щоб встановити час</p><div class="picker-wrap"><div class="wheel-group"><div class="wheel" id="hourWheel" aria-label="Години"><div class="wheel-list" id="hourList"></div></div><span class="wheel-label">год</span></div><span class="wheel-separator">:</span><div class="wheel-group"><div class="wheel" id="minuteWheel" aria-label="Хвилини"><div class="wheel-list" id="minuteList"></div></div><span class="wheel-label">хв</span></div></div><button class="primary" id="startBtn">Почати сесію</button></div>
 </section>
 <section class="workspace" id="workspace"><div class="active-task"><div><div class="active-task-label">Поточна задача</div><div class="active-task-name" id="activeTaskName">Не обрано</div></div><div class="active-task-progress" id="activeTaskProgress">0%</div></div><div class="session-head session-head-compact"><div class="session-spacer"></div><div class="session-pill" id="remainingPill">Залишилось 00:00</div></div><div class="deck-panel panel"><div class="deck-title" id="deckTitle">Обери одну картку.</div><p class="deck-help" id="deckHelp">Обери картку, щоб відкрити наступний блок.</p><div class="deck" id="deck"></div></div><div class="stats"><div class="stat panel"><div class="stat-label">Фокус</div><div class="stat-value" id="focusStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Перерви</div><div class="stat-value" id="breakStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Прогрес</div><div class="stat-value" id="progressStat">0<small>%</small></div></div></div></section>
-<section class="end-screen panel" id="endScreen"><div class="eyebrow">сесію завершено</div><h2>Ти зробив це.</h2><p id="endSummary">Час сесії завершився. Навіть невеликий крок - це вже рух уперед.</p><button class="primary" id="againBtn">Нова сесія</button></section></div>
+<section class="end-screen panel" id="endScreen"><div class="eyebrow">сесію завершено</div><h2>Ти зробив це.</h2><p id="endSummary">Час сесії завершився. Навіть невеликий крок - це вже рух уперед.</p><button class="primary" id="againBtn">Нова сесія</button></section>
 
 <div class="task-area">
   <div class="section-kicker">Твій наступний крок</div>
@@ -205,6 +205,7 @@ body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),rad
   <div class="streak-head"><div><div class="section-kicker">Послідовність</div><div class="streak-count" id="streakCount">0 днів <span>поспіль</span></div></div><div class="streak-count" aria-hidden="true">🔥</div></div>
   <div class="streak-days" id="streakDays"></div>
   <div class="task-meta" id="streakMessage">Кожен день - нова можливість зробити невеликий крок.</div>
+</div>
 </div>
 
 <div class="timer-overlay" id="timerOverlay"><div class="timer-card"><div class="mascot-wrap" aria-label="Векторний котик">
