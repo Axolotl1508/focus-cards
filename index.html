@@ -132,11 +132,78 @@ body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),rad
 .mascot{display:block;width:126px;height:92px;overflow:visible;transform-origin:50% 100%;animation:mascot-settle .65s cubic-bezier(.2,.8,.2,1) both;shape-rendering:geometricPrecision}
 @keyframes mascot-settle{from{opacity:0;transform:translateY(7px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
 @media(max-width:520px){.mascot-wrap{width:116px;height:86px}.mascot{width:116px;height:84px}}
+
+/* Tasks, progress and daily streak */
+.task-area{max-width:760px;margin:18px auto 0;padding:24px 26px;background:#ffffffc9;border:1px solid #ffffffd9;border-radius:24px;box-shadow:0 18px 48px #26223610}
+.section-kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#e18546;font-weight:850;margin-bottom:8px}
+.task-area h3{font-size:19px;color:#3d4f7e;margin:0 0 15px}
+.task-controls{display:flex;gap:9px;flex-wrap:wrap}
+.task-controls input,.task-select{min-width:0;border:1px solid #e9e5d9;background:#fffdf8;border-radius:12px;padding:12px 13px;color:#262236;font:inherit;outline:none}
+.task-controls input{flex:1}
+.task-controls input:focus,.task-select:focus{border-color:#e18546;box-shadow:0 0 0 3px #e185461c}
+.task-btn{border:1px solid #e9e5d9;background:#f7eee4;color:#3d4f7e;padding:11px 15px;border-radius:12px;font-weight:750;cursor:pointer}
+.task-btn.primary-task{background:#3d4f7e;color:white;border-color:#3d4f7e}
+.task-btn:disabled{opacity:.4;cursor:not-allowed}
+.task-row{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.task-select{flex:1}
+.task-progress-line{display:flex;align-items:center;gap:12px;margin-top:14px}
+.task-progress-line input[type=range]{flex:1;accent-color:#e18546;min-width:70px}
+.task-percent{width:58px;text-align:center;font-weight:850;color:#3d4f7e;font-variant-numeric:tabular-nums}
+.task-meta{font-size:12px;color:#777383;margin-top:8px;line-height:1.45}
+.task-empty{padding:15px;border:1px dashed #d9d2c5;border-radius:14px;color:#8a8791;font-size:13px;text-align:center}
+.streak-area{max-width:760px;margin:16px auto 0;padding:20px 24px;background:#ffffffa8;border:1px solid #ffffffd9;border-radius:22px}
+.streak-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.streak-count{font-size:24px;font-weight:850;color:#3d4f7e}
+.streak-count span{font-size:13px;color:#777383;font-weight:600}
+.streak-days{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin-top:16px}
+.streak-day{text-align:center;font-size:11px;color:#8a8791}
+.streak-dot{width:32px;height:32px;margin:0 auto 6px;border-radius:50%;display:grid;place-items:center;background:#f0eee7;color:#a5a0a0;font-size:13px}
+.streak-day.visited .streak-dot{background:#f8e4d5;color:#b96532;box-shadow:inset 0 0 0 1px #e1854640}
+.streak-day.today .streak-dot{outline:2px solid #3d4f7e;outline-offset:2px}
+.active-task{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;margin-bottom:16px;border:1px solid #e9e5d9;border-radius:16px;background:#ffffffb8}
+.active-task-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#e18546;font-weight:800}
+.active-task-name{font-size:15px;font-weight:800;color:#3d4f7e;margin-top:3px;overflow-wrap:anywhere}
+.active-task-progress{font-size:19px;font-weight:850;color:#3d4f7e;white-space:nowrap}
+.progress-overlay{position:fixed;inset:0;z-index:45;display:flex;align-items:center;justify-content:center;padding:20px;background:#26223672;backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:.25s}
+.progress-overlay.visible{opacity:1;visibility:visible}
+.progress-card{width:min(430px,100%);padding:30px;background:#fefef3;border:1px solid #fff;border-radius:25px;box-shadow:0 25px 80px #26223655;text-align:center}
+.progress-card h3{font-size:23px;color:#3d4f7e;margin:0 0 8px}
+.progress-card p{font-size:13px;color:#777383;line-height:1.5;margin:0 0 22px}
+.progress-value{font-size:42px;font-weight:850;letter-spacing:-.05em;color:#3d4f7e;margin:8px 0 14px}
+.progress-card input[type=range]{width:100%;accent-color:#e18546}
+.progress-actions{display:flex;gap:10px;margin-top:22px}
+.progress-actions button{flex:1}
+@media(max-width:600px){.task-area{padding:20px 16px}.task-row{align-items:stretch;flex-direction:column}.task-row .task-select{width:100%}.task-controls .task-btn{flex:1}.streak-area{padding:18px 14px}.streak-days{gap:3px}.streak-dot{width:29px;height:29px}.active-task{padding:12px}.progress-card{padding:25px 20px}}
+
 </style></head>
 <body><div class="app">
 <header class="topbar"><div class="brand"><span class="brand-mark"></span><span>FOCUS CARDS</span></div><div class="top-actions"><div class="status" id="topStatus">Твій простір для фокусу</div><button class="profile-trigger" id="profileOpen" aria-label="Відкрити профіль"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.8 20c.6-3.4 3.2-5.3 7.2-5.3s6.6 1.9 7.2 5.3"/></svg></button></div></header>
-<section id="setupScreen"><div class="hero"><div class="eyebrow">менше вагань · більше дії</div><h1>Почни з одного вибору.</h1><p class="subtitle">Визнач час сесії, обери картку та зосередься на одному наступному кроці.</p></div><div class="setup panel"><h2>Тривалість сесії</h2><p>Прокручуй колонки, щоб встановити час</p><div class="picker-wrap"><div class="wheel-group"><div class="wheel" id="hourWheel" aria-label="Години"><div class="wheel-list" id="hourList"></div></div><span class="wheel-label">год</span></div><span class="wheel-separator">:</span><div class="wheel-group"><div class="wheel" id="minuteWheel" aria-label="Хвилини"><div class="wheel-list" id="minuteList"></div></div><span class="wheel-label">хв</span></div></div><button class="primary" id="startBtn">Почати сесію</button></div></section>
-<section class="workspace" id="workspace"><div class="session-head session-head-compact"><div class="session-spacer"></div><div class="session-pill" id="remainingPill">Залишилось 00:00</div></div><div class="deck-panel panel"><div class="deck-title" id="deckTitle">Обери одну картку.</div><p class="deck-help" id="deckHelp">Обери картку, щоб відкрити наступний блок.</p><div class="deck" id="deck"></div></div><div class="stats"><div class="stat panel"><div class="stat-label">Фокус</div><div class="stat-value" id="focusStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Перерви</div><div class="stat-value" id="breakStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Прогрес</div><div class="stat-value" id="progressStat">0<small>%</small></div></div></div></section>
+<section id="setupScreen"><div class="hero"><div class="eyebrow">менше вагань · більше дії</div><h1>Почни з одного вибору.</h1><p class="subtitle">Визнач час сесії, обери картку та зосередься на одному наступному кроці.</p></div><div class="setup panel"><h2>Тривалість сесії</h2><p>Прокручуй колонки, щоб встановити час</p><div class="picker-wrap"><div class="wheel-group"><div class="wheel" id="hourWheel" aria-label="Години"><div class="wheel-list" id="hourList"></div></div><span class="wheel-label">год</span></div><span class="wheel-separator">:</span><div class="wheel-group"><div class="wheel" id="minuteWheel" aria-label="Хвилини"><div class="wheel-list" id="minuteList"></div></div><span class="wheel-label">хв</span></div></div><button class="primary" id="startBtn">Почати сесію</button></div>
+<div class="task-area">
+  <div class="section-kicker">Твій наступний крок</div>
+  <h3>Задачі</h3>
+  <div class="task-row">
+    <select class="task-select" id="taskSelect" aria-label="Обрати задачу"><option value="">Поки немає задач</option></select>
+    <button class="task-btn" id="editTaskBtn" type="button" disabled>Змінити</button>
+    <button class="task-btn" id="deleteTaskBtn" type="button" disabled>Видалити</button>
+  </div>
+  <div class="task-controls">
+    <input id="newTaskInput" type="text" maxlength="90" placeholder="Наприклад, підготуватися до математики">
+    <button class="task-btn primary-task" id="addTaskBtn" type="button">Додати задачу</button>
+  </div>
+  <div id="taskProgressEditor" hidden>
+    <div class="task-progress-line"><span class="task-meta">Прогрес задачі</span><input id="taskProgressRange" type="range" min="0" max="100" step="1" value="0"><span class="task-percent" id="taskProgressValue">0%</span></div>
+    <div class="task-meta">Можеш змінювати відсоток вручну. Після блоку фокусу сайт запропонує оновити його.</div>
+  </div>
+  <div class="task-empty" id="taskEmpty">Додай першу задачу, щоб відстежувати свій прогрес.</div>
+</div>
+<div class="streak-area">
+  <div class="streak-head"><div><div class="section-kicker">Послідовність</div><div class="streak-count" id="streakCount">0 днів <span>поспіль</span></div></div><div class="streak-count" aria-hidden="true">🔥</div></div>
+  <div class="streak-days" id="streakDays"></div>
+  <div class="task-meta" id="streakMessage">Кожен день - нова можливість зробити невеликий крок.</div>
+</div>
+</section>
+<section class="workspace" id="workspace"><div class="active-task"><div><div class="active-task-label">Поточна задача</div><div class="active-task-name" id="activeTaskName">Не обрано</div></div><div class="active-task-progress" id="activeTaskProgress">0%</div></div><div class="session-head session-head-compact"><div class="session-spacer"></div><div class="session-pill" id="remainingPill">Залишилось 00:00</div></div><div class="deck-panel panel"><div class="deck-title" id="deckTitle">Обери одну картку.</div><p class="deck-help" id="deckHelp">Обери картку, щоб відкрити наступний блок.</p><div class="deck" id="deck"></div></div><div class="stats"><div class="stat panel"><div class="stat-label">Фокус</div><div class="stat-value" id="focusStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Перерви</div><div class="stat-value" id="breakStat">0 <small>хв</small></div></div><div class="stat panel"><div class="stat-label">Прогрес</div><div class="stat-value" id="progressStat">0<small>%</small></div></div></div></section>
 <section class="end-screen panel" id="endScreen"><div class="eyebrow">сесію завершено</div><h2>Ти зробив це.</h2><p id="endSummary">Час сесії завершився. Навіть невеликий крок - це вже рух уперед.</p><button class="primary" id="againBtn">Нова сесія</button></section></div>
 <div class="timer-overlay" id="timerOverlay"><div class="timer-card"><div class="mascot-wrap" aria-label="Векторний котик">
 <svg class="mascot" viewBox="0 0 240 174" role="img" aria-labelledby="catTitle" xmlns="http://www.w3.org/2000/svg">
@@ -165,6 +232,18 @@ body{background:radial-gradient(ellipse at 12% 8%,#e1854628,transparent 34%),rad
 <path d="M91 153v5m58-5v5" stroke="#d6c8b8" stroke-width="1.4" stroke-linecap="round"/>
 </svg></div><div class="timer-type" id="timerType">Фокус</div><div class="timer-ring"><svg viewBox="0 0 240 240" aria-hidden="true"><defs><linearGradient id="breakGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#f6bd8d"/><stop offset="100%" stop-color="#e18546"/></linearGradient><linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#3d4f7e"/><stop offset="100%" stop-color="#e18546"/></linearGradient></defs><circle class="ring-track" cx="120" cy="120" r="105"></circle><circle class="ring-progress" id="ringProgress" cx="120" cy="120" r="105"></circle></svg><div class="timer-number" id="timerNumber">00:00</div></div><p class="timer-caption" id="timerCaption">Час зосередитися на своєму завданні</p><p class="timer-subcaption">Таймер завершиться автоматично</p>
 <button class="skip-timer-btn" id="skipTimerBtn" hidden>Пропустити таймер</button></div></div>
+
+
+<div class="progress-overlay" id="progressOverlay" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+  <div class="progress-card">
+    <div class="section-kicker">Блок завершено</div>
+    <h3 id="progressTitle">Як просувається задача?</h3>
+    <p id="progressTaskName">Онови загальний прогрес задачі. Це не додає відсотки до попереднього значення.</p>
+    <div class="progress-value" id="progressModalValue">0%</div>
+    <input id="progressModalRange" type="range" min="0" max="100" step="1" value="0" aria-label="Прогрес задачі">
+    <div class="progress-actions"><button class="task-btn" id="progressCancelBtn" type="button">Пізніше</button><button class="task-btn primary-task" id="progressSaveBtn" type="button">Зберегти</button></div>
+  </div>
+</div>
 
 <div class="drawer-scrim" id="drawerScrim"></div>
 <aside class="profile-drawer" id="profileDrawer" aria-label="Профіль та налаштування">
@@ -258,9 +337,85 @@ function makeEvent(){
 function chooseCard(cardId,cardElement){const cards=[...$('deck').children];cards.forEach(c=>c.classList.add('disabled'));cardElement.classList.add('selected');cards.forEach(c=>{if(c!==cardElement)c.classList.add('hidden')});if(!rerollPending&&!rerollUsed&&Math.random()<CARD_CHANCE){rerollUsed=true;availableCards=availableCards.filter(id=>id!==cardId);const back=cardElement.querySelector('.card-back');back.querySelector('strong').textContent='Ще один вибір';back.querySelector('span').textContent='Ця картка дає можливість обрати одну з двох інших.';setTimeout(()=>{rerollPending=true;renderDeck();setDeckCopy('Можеш переобрати.','Обери одну з двох карток, що залишилися.')},1150);return}availableCards=availableCards.filter(id=>id!==cardId);const event=makeEvent();if(!event){finishSession();return}session.current=event;const back=cardElement.querySelector('.card-back'),isBreak=event.type==='break';back.querySelector('strong').textContent=isBreak?'Перерва':'Фокус';back.querySelector('span').textContent=`${Math.max(1,Math.ceil(event.duration/60))} хвилин`;rerollPending=false;setTimeout(()=>showTimer(event),1050)}
 function showTimer(event){$('skipTimerBtn').hidden=!skipEnabled;$('timerOverlay').classList.toggle('break-mode',event.type==='break');$('timerType').textContent=event.type==='break'?'ЧАС ПЕРЕРВИ':'ЧАС ФОКУСУ';$('timerCaption').textContent=event.type==='break'?'Відпочинь і віднови увагу':'Зосередься лише на поточному завданні';$('timerOverlay').classList.add('visible');session.startedAt=Date.now();updateCountdown();clearInterval(ticker);ticker=setInterval(updateCountdown,200)}
 function updateCountdown(){const duration=session.current.duration,passed=Math.floor((Date.now()-session.startedAt)/1000),remaining=Math.max(0,duration-passed),progress=Math.min(1,passed/duration);$('timerNumber').textContent=formatTime(remaining);$('ringProgress').style.strokeDashoffset=CIRC*progress;if(remaining<=0){clearInterval(ticker);completeEvent()}}
-function completeEvent(durationOverride=null, notify=true){const event=session.current;const counted=durationOverride===null?event.duration:Math.max(0,durationOverride);if(notify)playReminder();session.elapsed+=counted;if(event.type==='break'){session.breaks+=counted;session.breakUsed+=counted/60;session.lastWasBreak=true;session.focusSinceBreak=0}else{session.focus+=counted;session.hasFocused=true;session.lastWasBreak=false;session.focusSinceBreak+=counted;lifetimeFocus+=counted;localStorage.setItem('fc_lifetime_focus',String(lifetimeFocus));refreshProfile()}session.current=null;$('timerOverlay').classList.remove('visible','break-mode');updateStats();updateRemaining();if(session.elapsed>=session.total){finishSession();return}setTimeout(()=>{availableCards=[0,1,2];rerollPending=false;renderDeck();setDeckCopy('Обери одну картку.','Кожен вибір відкриває наступний блок сесії.')},450)}
+function completeEvent(durationOverride=null, notify=true){const event=session.current;const counted=durationOverride===null?event.duration:Math.max(0,durationOverride);if(notify)playReminder();session.elapsed+=counted;if(event.type==='break'){session.breaks+=counted;session.breakUsed+=counted/60;session.lastWasBreak=true;session.focusSinceBreak=0}else{session.focus+=counted;session.hasFocused=true;session.lastWasBreak=false;session.focusSinceBreak+=counted;lifetimeFocus+=counted;localStorage.setItem('fc_lifetime_focus',String(lifetimeFocus));refreshProfile()}session.current=null;$('timerOverlay').classList.remove('visible','break-mode');updateStats();updateRemaining();if(session.elapsed>=session.total){finishSession();return}if(event.type==='focus'&&currentTask()){openProgressUpdate();return}setTimeout(()=>{availableCards=[0,1,2];rerollPending=false;renderDeck();setDeckCopy('Обери одну картку.','Кожен вибір відкриває наступний блок сесії.')},450)}
 function skipCurrentTimer(){if(!skipEnabled||!session||!session.current||!session.startedAt)return;const duration=session.current.duration;session.startedAt=Date.now()-Math.max(0,duration-1)*1000;updateCountdown()}
 function updateStats(){$('focusStat').innerHTML=`${Math.round(session.focus/60)} <small>хв</small>`;$('breakStat').innerHTML=`${Math.round(session.breaks/60)} <small>хв</small>`;$('progressStat').innerHTML=`${Math.floor(session.elapsed/session.total*100)}<small>%</small>`}function updateRemaining(){$('remainingPill').textContent='Залишилось '+formatTime(Math.max(0,session.total-session.elapsed))}
 function finishSession(){clearInterval(ticker);$('timerOverlay').classList.remove('visible','break-mode');$('workspace').classList.remove('active');$('endScreen').classList.add('active');$('topStatus').textContent='Сесію завершено';$('endSummary').textContent=`Сесію завершено. Фокус: ${Math.round(session.focus/60)} хв. Перерви: ${Math.round(session.breaks/60)} хв.`}
 $('skipTimerBtn').addEventListener('click',skipCurrentTimer);$('startBtn').addEventListener('click',startSession);$('againBtn').addEventListener('click',()=>{$('endScreen').classList.remove('active');$('setupScreen').style.display='block';$('topStatus').textContent='Твій простір для фокусу';renderPicker()});
+
+// Task manager and Duolingo-style daily streak
+let tasks = [];
+let selectedTaskId = null;
+try { tasks = JSON.parse(localStorage.getItem('fc_tasks') || '[]'); if (!Array.isArray(tasks)) tasks=[]; } catch(e) { tasks=[]; }
+selectedTaskId = localStorage.getItem('fc_selected_task') || null;
+function saveTasks(){ localStorage.setItem('fc_tasks',JSON.stringify(tasks)); localStorage.setItem('fc_selected_task',selectedTaskId||''); }
+function currentTask(){ return tasks.find(t=>t.id===selectedTaskId) || null; }
+function renderTasks(){
+ const select=$('taskSelect'), task=currentTask();
+ select.innerHTML='';
+ if(!tasks.length){const opt=document.createElement('option');opt.value='';opt.textContent='Поки немає задач';select.appendChild(opt);select.value='';}
+ else tasks.forEach(t=>{const opt=document.createElement('option');opt.value=t.id;opt.textContent=(t.done?'✓ ':'')+t.title;select.appendChild(opt);});
+ if(task)select.value=task.id;
+ $('editTaskBtn').disabled=!task;$('deleteTaskBtn').disabled=!task;
+ $('taskEmpty').hidden=!!task;$('taskProgressEditor').hidden=!task;
+ if(task){$('taskProgressRange').value=task.progress;$('taskProgressValue').textContent=task.progress+'%';}
+ updateActiveTask();
+}
+function updateActiveTask(){
+ const task=currentTask();
+ if($('activeTaskName'))$('activeTaskName').textContent=task?task.title:'Не обрано';
+ if($('activeTaskProgress'))$('activeTaskProgress').textContent=task?task.progress+'%':'0%';
+ if($('progressStat')&&task)$('progressStat').innerHTML=task.progress+'<small>%</small>';
+}
+function addTask(){
+ const input=$('newTaskInput'),title=input.value.trim();if(!title)return;
+ const task={id:'t'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),title,progress:0,done:false};
+ tasks.push(task);selectedTaskId=task.id;input.value='';saveTasks();renderTasks();
+}
+$('addTaskBtn').addEventListener('click',addTask);
+$('newTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter')addTask()});
+$('taskSelect').addEventListener('change',e=>{selectedTaskId=e.target.value||null;saveTasks();renderTasks()});
+$('editTaskBtn').addEventListener('click',()=>{const task=currentTask();if(!task)return;const next=prompt('Нова назва задачі:',task.title);if(next===null)return;if(next.trim()){task.title=next.trim();task.done=false;saveTasks();renderTasks()}});
+$('deleteTaskBtn').addEventListener('click',()=>{const task=currentTask();if(!task)return;tasks=tasks.filter(t=>t.id!==task.id);selectedTaskId=tasks[0]?.id||null;saveTasks();renderTasks()});
+$('taskProgressRange').addEventListener('input',e=>{const task=currentTask();if(!task)return;task.progress=Number(e.target.value);task.done=task.progress===100;$('taskProgressValue').textContent=task.progress+'%';saveTasks();updateActiveTask()});
+renderTasks();
+
+// Count one visit per local calendar day and retain a rolling year of history.
+function localDayKey(date){return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-')}
+function shiftDay(date,delta){const d=new Date(date);d.setDate(d.getDate()+delta);return d}
+let visitDays=[];try{visitDays=JSON.parse(localStorage.getItem('fc_visit_days')||'[]');if(!Array.isArray(visitDays))visitDays=[]}catch(e){visitDays=[]}
+const todayKey=localDayKey(new Date());
+if(!visitDays.includes(todayKey)){visitDays.push(todayKey);localStorage.setItem('fc_visit_days',JSON.stringify(visitDays))}
+visitDays=visitDays.filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k)).sort().slice(-366);
+localStorage.setItem('fc_visit_days',JSON.stringify(visitDays));
+function calculateStreak(){
+ let count=0,d=new Date();
+ if(!visitDays.includes(localDayKey(d)))d=shiftDay(d,-1);
+ while(visitDays.includes(localDayKey(d))){count++;d=shiftDay(d,-1)}
+ return count;
+}
+function renderStreak(){
+ const days=$('streakDays'),now=new Date(),streak=calculateStreak();days.innerHTML='';
+ $('streakCount').innerHTML=streak+' '+(streak===1?'день':'днів')+' <span>поспіль</span>';
+ for(let i=6;i>=0;i--){const date=shiftDay(now,-i),key=localDayKey(date),item=document.createElement('div');item.className='streak-day'+(visitDays.includes(key)?' visited':'')+(i===0?' today':'');const dot=document.createElement('div');dot.className='streak-dot';dot.textContent=visitDays.includes(key)?'✓':'·';const label=document.createElement('div');label.textContent=['Нд','Пн','Вт','Ср','Чт','Пт','Сб'][date.getDay()];item.append(dot,label);days.appendChild(item)}
+ const messages=['Почни з малого. Серія формується поступово.','Другий день - ще один маленький крок.','Три дні поспіль: ти вже створюєш ритм.','Тиждень регулярності - це помітна звичка.','Два тижні послідовності. Продовжуй у своєму темпі.','Місяць регулярності - сильний результат.'];
+ $('streakMessage').textContent=streak>=30?messages[5]:streak>=14?messages[4]:streak>=7?messages[3]:streak>=3?messages[2]:streak>=2?messages[1]:messages[0];
+}
+renderStreak();
+
+// Ask for the new overall task progress after each completed focus block.
+function openProgressUpdate(){
+ const task=currentTask();if(!task){resumeAfterProgress();return}
+ $('progressTaskName').textContent='Задача: '+task.title+'. Вкажи її загальний прогрес від 0 до 100%.';
+ $('progressModalRange').value=task.progress;$('progressModalValue').textContent=task.progress+'%';
+ $('progressOverlay').classList.add('visible');
+}
+function resumeAfterProgress(){
+ $('progressOverlay').classList.remove('visible');
+ setTimeout(()=>{if(!session||session.elapsed>=session.total)return;availableCards=[0,1,2];rerollPending=false;renderDeck();setDeckCopy('Обери одну картку.','Кожен вибір відкриває наступний блок сесії.')},250);
+}
+$('progressModalRange').addEventListener('input',e=>$('progressModalValue').textContent=e.target.value+'%');
+$('progressSaveBtn').addEventListener('click',()=>{const task=currentTask();if(task){task.progress=Number($('progressModalRange').value);task.done=task.progress===100;saveTasks();renderTasks();updateStats()}resumeAfterProgress()});
+$('progressCancelBtn').addEventListener('click',resumeAfterProgress);
+
 </script></body></html>
